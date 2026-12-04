@@ -6,104 +6,276 @@
 </custom-banner>
 
 
-{% schema  %} 
+ {% schema %}
 {
-    "name": "Custom Banner",
-    "tag": "section",
-    "class": "custom-banner-section",
-    "settings": [
-       {
-        "type": "header",
-        "content": "custom-banner-section",    
-       },
-       {
-        "type": "image_picker",
-        "id": "logo",
-        "label": "Logo"
-       },
-       {
-        "type": "text",
-        "id": "logo_text",
-        "label":"logo text",
-        "default": "TISSO VISION"
-       },
-       {
-        "type": "range",
-        "id": "logo_width",
-        "label": "Desktop Logo Width",
-        "min": 80,
-        "max": 250,
-        "step": 2,
-        "unit": "px",
-        "default": 152
-       },
-       {
-        "type": "range",
-        "id": "mobile_logo_width",
-        "label": "Mobile Logo Width",
-        "min": 80,
-        "max": 220,
-        "step": 2,
-        "unit": "px",
-        "default": 152
-       },
-       {
-        "type": "text",
-        "id": "header_text",
-        "label": "Header Text",
-        "default": "Find the ideal gift for your loved ones",
-       },
-       {
-        "type": "text",
-        "id":"header_button_text",
-        "label": "Header Button text",
-        "default":"Choose Gift"
-       },
-       {
-        "type": "url",
-        "id": "header_button_link",
-        "label": "Header button link"
-       },
-       {
-        "type":"header",
-        "content": "Banner Images"
-       },
-       {
-        "type":"image_picker",
-        "id":"desktop_image",
-        "label": "Desktop banner Image"
-       },
-       {
-        "type": "image_picker",
-        "id": "mobile_image",
-        "label": "Mobile banner image"
-       },
-       {
-        "type": "range",
-        "id":"desktop_height",
-        "label": "Desktop banner height",
-        "min": 400,
-        "max": 1200,
-        "step": 10,
-        "default": 780,
-        "unit": "px"
-       },
-       {
-        "type": "range",
-        "id":"mobile_height",
-        "label": "Mobile banner height",
-        "min": 300,
-        "max": 600,
-        "step": 5,
-        "default": 420,
-        "unit": "px"
-       }
-
-    ],
-    "presets": [
-     {
-        "name": "Custom Banner"
-     }
-    ]
+  "name": "Custom Banner",
+  "tag": "section",
+  "class": "custom-banner-section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Header settings"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo"
+    },
+    {
+      "type": "text",
+      "id": "logo_text",
+      "label": "Fallback logo text",
+      "default": "TISSO VISON"
+    },
+    {
+      "type": "range",
+      "id": "logo_width",
+      "label": "Desktop logo width",
+      "min": 80,
+      "max": 250,
+      "step": 2,
+      "unit": "px",
+      "default": 152
+    },
+    {
+      "type": "range",
+      "id": "mobile_logo_width",
+      "label": "Mobile logo width",
+      "min": 80,
+      "max": 220,
+      "step": 2,
+      "unit": "px",
+      "default": 152
+    },
+    {
+      "type": "text",
+      "id": "header_text",
+      "label": "Header text",
+      "default": "Find the ideal gift for your loved ones."
+    },
+    {
+      "type": "text",
+      "id": "header_button_text",
+      "label": "Header button text",
+      "default": "Choose Gift"
+    },
+    {
+      "type": "url",
+      "id": "header_button_link",
+      "label": "Header button link"
+    },
+    {
+      "type": "header",
+      "content": "Banner images"
+    },
+    {
+      "type": "image_picker",
+      "id": "desktop_image",
+      "label": "Desktop banner image"
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_image",
+      "label": "Mobile banner image"
+    },
+    {
+      "type": "range",
+      "id": "desktop_height",
+      "label": "Desktop banner height",
+      "min": 400,
+      "max": 1200,
+      "step": 10,
+      "default": 780,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "mobile_height",
+      "label": "Mobile banner height",
+      "min": 300,
+      "max": 600,
+      "step": 5,
+      "default": 420,
+      "unit": "px"
+    },
+    {
+      "type": "select",
+      "id": "image_fit",
+      "label": "Desktop image fit",
+      "options": [
+        {
+          "value": "cover",
+          "label": "Cover"
+        },
+        {
+          "value": "contain",
+          "label": "Contain"
+        },
+        {
+          "value": "fill",
+          "label": "Fill"
+        }
+      ],
+      "default": "cover"
+    },
+    {
+      "type": "select",
+      "id": "mobile_image_fit",
+      "label": "Mobile image fit",
+      "options": [
+        {
+          "value": "cover",
+          "label": "Cover"
+        },
+        {
+          "value": "contain",
+          "label": "Contain"
+        },
+        {
+          "value": "fill",
+          "label": "Fill"
+        }
+      ],
+      "default": "cover"
+    },
+    {
+      "type": "header",
+      "content": "Banner content"
+    },
+    {
+      "type": "text",
+      "id": "banner_heading",
+      "label": "Banner heading",
+      "default": "The Gift Guide"
+    },
+    {
+      "type": "richtext",
+      "id": "banner_description",
+      "label": "Desktop description",
+      "default": "<p>Discover Joy: Your Ultimate Holiday Gift Destination. Explore our curated selection and find the perfect gifts to delight your loved ones this holiday season.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "mobile_description",
+      "label": "Mobile description",
+      "default": "<p>Discover Joy: Your Ultimate Holiday Gift Destination.</p>"
+    },
+    {
+      "type": "text",
+      "id": "banner_button_text",
+      "label": "Banner button text",
+      "default": "Shop Now"
+    },
+    {
+      "type": "url",
+      "id": "banner_button_link",
+      "label": "Banner button link"
+    },
+    {
+      "type": "header",
+      "content": "Desktop content styling"
+    },
+    {
+      "type": "range",
+      "id": "content_width",
+      "label": "Content width",
+      "min": 250,
+      "max": 700,
+      "step": 10,
+      "default": 430,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "desktop_heading_size",
+      "label": "Desktop heading size",
+      "min": 24,
+      "max": 90,
+      "step": 1,
+      "default": 62,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "desktop_description_size",
+      "label": "Desktop description size",
+      "min": 12,
+      "max": 28,
+      "step": 1,
+      "default": 18,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "desktop_content_left",
+      "label": "Content left spacing",
+      "min": 0,
+      "max": 25,
+      "step": 0.5,
+      "default": 10,
+      "unit": "%"
+    },
+    {
+      "type": "range",
+      "id": "desktop_content_bottom",
+      "label": "Content bottom spacing",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "default": 80,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Mobile content styling"
+    },
+    {
+      "type": "range",
+      "id": "mobile_button_bottom",
+      "label": "Mobile button bottom spacing",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 39,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Announcement bar"
+    },
+    {
+      "type": "text",
+      "id": "announcement_text",
+      "label": "Desktop announcement",
+      "default": "SUSTAINABLE, ETHICALLY MADE CLOTHES IN SIZES XXS TO 6XL"
+    },
+    {
+      "type": "text",
+      "id": "mobile_announcement_text",
+      "label": "Mobile announcement",
+      "default": "SUSTAINABLE, ETHICALLY MADE ACTIVEWEAR"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "header_background",
+      "label": "Desktop header background",
+      "default": "#F5F5F5"
+    },
+    {
+      "type": "color",
+      "id": "button_color",
+      "label": "Button accent color",
+      "default": "#FFF544"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom Banner"
+    }
+  ]
 }
 {% endschema %}
