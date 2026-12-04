@@ -120,16 +120,16 @@
           "settings": {
             "product": "black-leather-bag",
             "custom_position": true,
-            "hotspot_x": 50,
-            "hotspot_y": 50
+            "hotspot_x": 58,
+            "hotspot_y": 61
           }
         },
         "product_TmcikJ": {
           "type": "product",
           "settings": {
             "product": "blue-silk-tuxedo",
-            "custom_position": false,
-            "hotspot_x": 50,
+            "custom_position": true,
+            "hotspot_x": 82,
             "hotspot_y": 50
           }
         },
@@ -137,36 +137,36 @@
           "type": "product",
           "settings": {
             "product": "chequered-red-shirt",
-            "custom_position": false,
-            "hotspot_x": 50,
-            "hotspot_y": 50
+            "custom_position": true,
+            "hotspot_x": 64,
+            "hotspot_y": 27
           }
         },
         "product_LNcpEC": {
           "type": "product",
           "settings": {
             "product": "classic-leather-jacket",
-            "custom_position": false,
-            "hotspot_x": 50,
-            "hotspot_y": 50
+            "custom_position": true,
+            "hotspot_x": 70,
+            "hotspot_y": 20
           }
         },
         "product_i4TiRR": {
           "type": "product",
           "settings": {
             "product": "classic-varsity-top",
-            "custom_position": false,
+            "custom_position": true,
             "hotspot_x": 50,
-            "hotspot_y": 50
+            "hotspot_y": 27
           }
         },
         "product_LANigW": {
           "type": "product",
           "settings": {
             "product": "dark-denim-top",
-            "custom_position": false,
-            "hotspot_x": 50,
-            "hotspot_y": 50
+            "custom_position": true,
+            "hotspot_x": 42,
+            "hotspot_y": 62
           }
         }
       },
