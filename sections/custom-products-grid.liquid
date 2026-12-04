@@ -1,5 +1,9 @@
-
-
+{% liquid
+    assign jacket = section.settings.bonus_product
+    if jacket == blank
+        assign jacket = all_products['soft-winter-jacket']
+    endif
+%}
 
 {% schema %}
 {
