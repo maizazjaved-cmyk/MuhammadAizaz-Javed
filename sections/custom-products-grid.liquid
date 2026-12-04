@@ -28,7 +28,9 @@
                 endif
             %}
             <div class="gpg-card" {{block.shopify_attributes}}>
-
+                {% if photo != blank %}
+                    <img class="product-photo" src="{{ photo |  img_url: 'master' }}"
+                {% endif %}
             </div>
     {% endfor %}
 </div>
