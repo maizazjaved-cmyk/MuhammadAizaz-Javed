@@ -111,11 +111,86 @@
         "header_background": "#f5f5f5",
         "button_color": "#fff544"
       }
+    },
+    "custom_products_grid_YQAhij": {
+      "type": "custom-products-grid",
+      "blocks": {
+        "product_pgYUE6": {
+          "type": "product",
+          "settings": {
+            "product": "",
+            "custom_position": false,
+            "hotspot_x": 50,
+            "hotspot_y": 50
+          }
+        },
+        "product_TmcikJ": {
+          "type": "product",
+          "settings": {
+            "product": "",
+            "custom_position": false,
+            "hotspot_x": 50,
+            "hotspot_y": 50
+          }
+        },
+        "product_DmxpLx": {
+          "type": "product",
+          "settings": {
+            "product": "",
+            "custom_position": false,
+            "hotspot_x": 50,
+            "hotspot_y": 50
+          }
+        },
+        "product_LNcpEC": {
+          "type": "product",
+          "settings": {
+            "product": "",
+            "custom_position": false,
+            "hotspot_x": 50,
+            "hotspot_y": 50
+          }
+        },
+        "product_i4TiRR": {
+          "type": "product",
+          "settings": {
+            "product": "",
+            "custom_position": false,
+            "hotspot_x": 50,
+            "hotspot_y": 50
+          }
+        },
+        "product_LANigW": {
+          "type": "product",
+          "settings": {
+            "product": "",
+            "custom_position": false,
+            "hotspot_x": 50,
+            "hotspot_y": 50
+          }
+        }
+      },
+      "block_order": [
+        "product_pgYUE6",
+        "product_TmcikJ",
+        "product_DmxpLx",
+        "product_LNcpEC",
+        "product_i4TiRR",
+        "product_LANigW"
+      ],
+      "name": "Custom Product grid",
+      "settings": {
+        "heading": "Tisso vison in the wild",
+        "bonus_product": "",
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
     }
   },
   "order": [
     "image_banner",
     "featured_collection",
-    "custom_banner_CcDjB8"
+    "custom_banner_CcDjB8",
+    "custom_products_grid_YQAhij"
   ]
 }
