@@ -3,7 +3,14 @@
     if jacket == blank
         assign jacket = all_products['soft-winter-jacket']
     endif
+    assign jacket_variant = jacket.selected_or_first_available_variant
+    unless jacket_variant.available
+      assign jacket_variant = nil  
+    endunless
 %}
+
+
+
 
 {% schema %}
 {
