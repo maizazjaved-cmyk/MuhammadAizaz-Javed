@@ -498,7 +498,7 @@ if (!customElements.get('gift-product-grid')) {
         const wrap = document.createElement('div'); wrap.className = 'gpg-select-wrap';
         const select = document.createElement('select'); select.className = 'gpg-select'; select.dataset.index = index;
         select.setAttribute('aria-label', option.name);
-        select.add(new Option(Choose your ${option.name.toLowerCase()}, ''));
+        select.add(new Option(`Choose your ${option.name.toLowerCase()}`, ''));
         values.forEach(value => select.add(new Option(value, value)));
         wrap.append(select); field.append(wrap);
       }
