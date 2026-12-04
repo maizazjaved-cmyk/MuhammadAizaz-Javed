@@ -717,6 +717,139 @@
 
 {% endstyle %}
 
+<script>
+
+  // Register the custom banner only once.
+
+  if (!customElements.get('custom-gift-banner')) {
+
+    class CustomGiftBanner extends HTMLElement {
+
+      connectedCallback() {
+
+        if (this.controller) {
+          return;
+        }
+
+        this.controller = new AbortController();
+
+        const signal = this.controller.signal;
+
+        this.menuButton = this.querySelector('.cb-menu-toggle');
+
+        this.mobileMenu = this.querySelector('.cb-mobile-menu');
+
+        if (!this.menuButton || !this.mobileMenu) {
+          return;
+        }
+
+        // Open and close the mobile menu.
+
+        this.menuButton.addEventListener('click', () => {
+
+          const isOpen =
+            this.menuButton.getAttribute('aria-expanded') === 'true';
+
+          this.toggleMenu(!isOpen);
+
+        }, { signal });
+
+
+        // Close the menu using Escape.
+
+        this.addEventListener('keydown', event => {
+
+          if (
+            event.key === 'Escape' &&
+            !this.mobileMenu.hidden
+          ) {
+
+            this.toggleMenu(false);
+
+            this.menuButton.focus();
+
+          }
+
+        }, { signal });
+
+
+        // Close the menu after clicking Choose Gift.
+
+        const mobileLink = this.mobileMenu.querySelector('a');
+
+        if (mobileLink) {
+
+          mobileLink.addEventListener('click', () => {
+
+            this.toggleMenu(false);
+
+          }, { signal });
+
+        }
+
+
+        // Reset mobile menu when switching to desktop.
+
+        this.desktopMedia = window.matchMedia('(min-width: 768px)');
+
+        this.desktopMedia.addEventListener('change', event => {
+
+          if (event.matches) {
+
+            this.toggleMenu(false);
+
+          }
+
+        }, { signal });
+
+      }
+
+
+      // Update menu visibility and icon state.
+
+      toggleMenu(isOpen) {
+
+        this.menuButton.setAttribute(
+          'aria-expanded',
+          String(isOpen)
+        );
+
+        this.menuButton.setAttribute(
+          'aria-label',
+          isOpen ? 'Close menu' : 'Open menu'
+        );
+
+        this.mobileMenu.hidden = !isOpen;
+
+      }
+
+
+      // Remove listeners when Shopify reloads the section.
+
+      disconnectedCallback() {
+
+        if (this.controller) {
+
+          this.controller.abort();
+
+          this.controller = null;
+
+        }
+
+      }
+
+    }
+
+    customElements.define(
+      'custom-gift-banner',
+      CustomGiftBanner
+    );
+
+  }
+
+</script>
+
+
  {% schema %}
 {
   "name": "Custom Banner",
