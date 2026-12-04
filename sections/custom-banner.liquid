@@ -102,9 +102,9 @@
     <div class="cb-banner-media">
 
     {% if mobile_image != blank %}
-        <img class="desktop-hide" src="{{ mobile_image |  img_url: 'master' }}"
+        <img class="desktop-hide" src="{{ mobile_image |  img_url: 'master' }}">
     {% endif %}
-
+            <img class="desktop-hide" src="{{ desktop_image |  img_url: 'master' }}">
     </div>
     
     {% endif %}
