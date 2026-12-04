@@ -33,7 +33,32 @@
             "step": 4,
             "default": 64,
             "unit": "px"
-        },
+        }
+    ],
+    "blocks": [
+        {
+            "type": "product",
+            "name":"Product",
+            "settings": [
+                {
+                    "type": "product",
+                    "id": "product",
+                    "label": "product"
+                },
+                {
+                    "type": "image_picker",
+                    "id": "image",
+                    "label": "Grid Image Override"
+                },
+                {
+                    "type": "checkbox",
+                    "id": "custom_position",
+                    "label": "Customize hotpot position",
+                    "default": false
+                }
+
+            ]
+        }
     ]
 }
 {% endschema %}
