@@ -4,3 +4,49 @@
 
 
 </custom-banner>
+
+
+{% schema  %} 
+{
+    "name": "Custom Banner",
+    "tag": "section",
+    "class": "custom-banner-section",
+    "settings": [
+       {
+        "type": "header",
+        "content": "custom-banner-section",    
+       },
+       {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "Logo"
+       },
+       {
+        "type": "text",
+        "id": "logo_text",
+        "label":"logo text",
+        "default": "TISSO VISION"
+       },
+       {
+        "type": "range",
+        "id": "logo_width",
+        "label": "Desktop Logo Width",
+        "min": 80,
+        "max": 250,
+        "step": 2,
+        "unit": "px",
+        "default": 152
+       },
+       {
+        "type": "range",
+        "id": "mobile_logo_width",
+        "label": "Mobile Logo Width",
+        "min": 80,
+        "max": 220,
+        "step": 2,
+        "unit": "px",
+        "default": 152
+       }
+    ]
+}
+{% endschema %}
