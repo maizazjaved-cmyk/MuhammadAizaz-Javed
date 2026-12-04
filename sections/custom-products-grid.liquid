@@ -29,7 +29,17 @@
             %}
             <div class="gpg-card" {{block.shopify_attributes}}>
                 {% if photo != blank %}
-                    <img class="product-photo" src="{{ photo |  img_url: 'master' }}"
+                    <img class="product-photo" src="{{ photo |  img_url: 'master' }}">
+                {% endif %}
+                
+                {% if product != blank %}
+                    
+                    <button type="button" class="gpg-hotspot" style="--x:{{ x }}%;--y:{{ y }}%" data-open="{{ block.id }}" aria-label="Quick view {{ product.title | escape }}" aria-haspopup="dialog"><span aria-hidden="true">+</span></button>
+                    {% capture product_data %}
+                            {"title":{{ product.title | json }},"description":{{ product.description | strip_html | strip | json }},"image":{% if product.featured_image %}{{ product.featured_image | image_url: width: 600 | json }}{% else %}null{% endif %},"options":[{% for option in product.options_with_values %}{"name":{{ option.name | json }}}{% unless forloop.last %},{% endunless %}{% endfor %}],"single":{{ product.has_only_default_variant | json }},"variants":[{% for variant in product.variants %}{"id":{{ variant.id | json }},"options":{{ variant.options | json }},"available":{{ variant.available | json }},"price":{{ variant.price | money | strip_html | json }},"image":{% if variant.featured_image %}{{ variant.featured_image | image_url: width: 600 | json }}{% else %}null{% endif %}}{% unless forloop.last %},{% endunless %}{% endfor %}]}
+                    {% endcapture %}
+                    <script type="application/json" data-product="{{ block.id }}">{{ product_data | replace: '<', '\u003c' }}</script>
+
                 {% endif %}
             </div>
     {% endfor %}
