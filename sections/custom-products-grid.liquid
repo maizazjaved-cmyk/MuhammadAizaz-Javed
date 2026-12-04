@@ -395,7 +395,133 @@
 {% endstyle %} 
 
 <script>
-    
+// Register once; custom elements also initialize when the theme editor reloads a section.
+if (!customElements.get('gift-product-grid')) {
+  customElements.define('gift-product-grid', class extends HTMLElement {
+    connectedCallback() {
+      if (this.controller) return;
+      this.controller = new AbortController();
+      const signal = this.controller.signal;
+      this.dialog = this.querySelector('dialog');
+      this.form = this.querySelector('form');
+      this.options = this.querySelector('.gpg-options');
+      this.status = this.querySelector('.gpg-status');
+      this.add = this.querySelector('.gpg-add');
+      this.busy = false;
+      this.addEventListener('click', event => {
+        const opener = event.target.closest('[data-open]');
+        if (opener) this.openProduct(opener);
+        const rect = this.dialog.getBoundingClientRect();
+        const outside = event.target === this.dialog && (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom);
+        if (event.target.closest('.gpg-close') || outside) {
+          if (!this.busy) this.dialog.close();
+        }
+        const color = event.target.closest('[data-color-index]');
+        if (color && !this.busy) {
+          this.selection[Number(color.dataset.colorIndex)] = color.dataset.value;
+          this.update();
+        }
+      }, {signal});
+      this.options.addEventListener('change', event => {
+        if (event.target.matches('select[data-index]')) {
+          this.selection[Number(event.target.dataset.index)] = event.target.value;
+          this.update();
+        }
+      }, {signal});
+      this.form.addEventListener('submit', event => {event.preventDefault(); this.addToCart();}, {signal});
+      this.dialog.addEventListener('cancel', event => {if (this.busy) event.preventDefault();}, {signal});
+      this.dialog.addEventListener('close', () => this.opener?.focus(), {signal});
+    }
+    disconnectedCallback() {this.controller?.abort(); this.controller = null;}
+    openProduct(opener) {
+      if (this.busy) return;
+      const data = this.querySelector(script[data-product="${CSS.escape(opener.dataset.open)}"]);
+      if (!data) return;
+      this.product = JSON.parse(data.textContent);
+      this.opener = opener;
+      this.selection = this.product.single ? [...(this.product.variants[0]?.options || [])] : this.product.options.map(() => '');
+      this.querySelector('.gpg-title').textContent = this.product.title;
+      this.querySelector('.gpg-description').textContent = this.product.description;
+      this.options.replaceChildren();
+      if (!this.product.single) this.product.options.forEach((option, index) => this.renderOption(option, index));
+      this.update();
+      if (!this.dialog.open) this.dialog.showModal();
+    }
+    renderOption(option, index) {
+      const field = document.createElement('fieldset');
+      field.className = 'gpg-field';
+      const label = document.createElement('legend');
+      label.className = 'gpg-label'; label.textContent = option.name;
+      field.append(label);
+      // Derive values from actual variants, not a fixed color/size list.
+      const values = [...new Set(this.product.variants.map(v => v.options[index]))].filter(Boolean);
+      if (/^colou?r$/i.test(option.name)) {
+        const group = document.createElement('div'); group.className = 'gpg-colors';
+        values.forEach(value => {
+          const button = document.createElement('button'); button.type = 'button'; button.className = 'gpg-color';
+          button.dataset.colorIndex = index; button.dataset.value = value; button.textContent = value;
+          if (CSS.supports('color', value)) button.style.setProperty('--swatch', value);
+          group.append(button);
+        });
+        field.append(group);
+      } else {
+        const wrap = document.createElement('div'); wrap.className = 'gpg-select-wrap';
+        const select = document.createElement('select'); select.className = 'gpg-select'; select.dataset.index = index;
+        select.setAttribute('aria-label', option.name);
+        select.add(new Option(Choose your ${option.name.toLowerCase()}, ''));
+        values.forEach(value => select.add(new Option(value, value)));
+        wrap.append(select); field.append(wrap);
+      }
+      this.options.append(field);
+    }
+    update() {
+      const complete = this.selection.every(Boolean);
+      this.variant = complete ? this.product.variants.find(v => v.options.every((value, i) => value === this.selection[i])) : null;
+      const display = this.variant || this.product.variants.find(v => v.available) || this.product.variants[0];
+      this.querySelector('.gpg-price').textContent = display?.price || '';
+      const image = this.querySelector('.gpg-detail-image');
+      const src = display?.image || this.product.image;
+      image.hidden = !src; if (src) image.src = src; else image.removeAttribute('src');
+      image.alt = this.product.title;
+      this.options.querySelectorAll('[data-color-index]').forEach(button => button.setAttribute('aria-pressed', String(this.selection[Number(button.dataset.colorIndex)] === button.dataset.value)));
+      this.add.disabled = this.busy || !this.variant?.available;
+      this.status.textContent = !complete ? '' : !this.variant ? 'This combination is unavailable.' : !this.variant.available ? 'Sold out' : '';
+    }
+    async addToCart() {
+      if (this.busy || !this.variant?.available) return;
+      const selectedOptions = this.variant.options.map(value => {
+  return String(value).trim().toLowerCase();
+});
+
+const isBlack = selectedOptions.includes('black');
+
+const isMedium =
+  selectedOptions.includes('m') ||
+  selectedOptions.includes('medium');
+
+const qualifies = isBlack && isMedium;
+      const items = [{id: this.variant.id, quantity: 1}];
+      if (qualifies) {
+        const bonus = Number(this.dataset.bonus);
+        if (!bonus) {this.status.textContent = 'Soft Winter Jacket is unavailable. Please contact the store.'; return;}
+        items.push({id: bonus, quantity: 1});
+      }
+      this.busy = true; this.add.disabled = true;
+      this.options.querySelectorAll('button,select').forEach(el => el.disabled = true);
+      this.status.textContent = 'Adding to cart…';
+      try {
+        const response = await fetch(this.dataset.cartUrl, {method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body:JSON.stringify({items})});
+        const result = await response.json();
+        if (!response.ok || result.status >= 400) throw new Error(typeof result.description === 'string' ? result.description : 'Unable to add items. Please check your cart before retrying.');
+        window.location.assign(this.dataset.cartPage);
+      } catch (error) {
+        this.busy = false;
+        this.options.querySelectorAll('button,select').forEach(el => el.disabled = false);
+        this.update(); this.status.textContent = error.message || 'Unable to add items. Please check your cart.';
+      }
+    }
+  });
+}
 </script>
 
 {% schema %}
