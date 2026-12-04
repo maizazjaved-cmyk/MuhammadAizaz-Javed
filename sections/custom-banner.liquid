@@ -127,6 +127,14 @@
                 {{ section.settings.banner_description  }}
             </div>   
 
+            <div class="cb-description cb-mobile-description">
+                {% if section.settings.mobile_description != blank %}
+                    {{ section.settings.mobile_description }}
+                {% else %}
+                    {{ section.settings.banner_description  }}
+                {% endif  %}
+            </div>
+
             <a class="cb-button cb-button-black" href="{{ section.settings.banner_button_link }}">
                 <span>
                     {{ section.settings.banner_button_text |  escape }}
