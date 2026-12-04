@@ -181,7 +181,7 @@
       "name": "Custom Product grid",
       "settings": {
         "heading": "Tisso vison in the wild",
-        "bonus_product": "",
+        "bonus_product": "dark-winter-jacket",
         "padding_top": 64,
         "padding_bottom": 64
       }
