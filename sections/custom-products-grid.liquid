@@ -65,6 +65,18 @@
 </gift-product-grid>
 
 
+{%  style  %}
+    #GiftGrid-{{ section.id }}{
+        display:block;
+        max-width:1440px;
+        margin:auto;
+        padding:{{ section.settings.padding_top }}px 50px {{ section.settings.padding_bottom }}px;
+        font-family: jost;
+        color: #000;
+        line-height: 1.3px;
+    }
+{% endstyle %} 
+
 {% schema %}
 {
     "name": "Custom Product grid",
