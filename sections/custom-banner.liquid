@@ -6,8 +6,80 @@
     assign desktop_image = mobile_image
  endif
 %}
+
 <custom-banner id={{ section_id }} class='custom-banner'>
 
+<header class="cb-header">
+
+    <!-- Mobile Menu Toggle -->
+
+    <button
+      type="button"
+      class="cb-menu-toggle"
+      aria-label="Open menu"
+      aria-expanded="false"
+      aria-controls="cb-menu-{{ section.id }}"
+    >
+      <span class="cb-menu-icon">
+        <span></span>
+        <span></span>
+        <span></span>
+      </span>
+    </button>
+
+    <!-- Logo -->
+
+    <a href="{{ routes.root_url }}" class="cb-logo">
+
+      {% if section.settings.logo != blank %}
+
+        {{
+          section.settings.logo
+          | image_url: width: 600
+          | image_tag:
+            loading: 'eager',
+            class: 'cb-logo-image',
+            alt: section.settings.logo_text
+        }}
+
+      {% else %}
+
+        <span>{{ section.settings.logo_text }}</span>
+
+      {% endif %}
+
+    </a>
+
+    <!-- Desktop Header Content -->
+
+    <div class="cb-header-text">
+      {{ section.settings.header_text | escape }}
+    </div>
+
+    <a
+      href="{{ section.settings.header_button_link | default: routes.all_products_collection_url }}"
+      class="cb-button cb-button-yellow cb-desktop-button"
+    >
+      <span>
+        {{ section.settings.header_button_text | escape }}
+      </span>
+
+      <svg
+        width="30"
+        height="12"
+        viewBox="0 0 30 12"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path
+          d="M0 6H28M23 1L28 6L23 11"
+          stroke="currentColor"
+          stroke-width="1.5"
+        />
+      </svg>
+    </a>
+
+  </header>
 
 </custom-banner>
 
