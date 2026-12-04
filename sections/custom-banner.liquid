@@ -115,7 +115,21 @@
 
     {% endif %}
    </div>
+
+
+   {% comment %} Banner Content {% endcomment %}
    
+   <div class="cb-banner-inner">
+        <div class="cb-banner-content">
+        
+        <h1 class="cb-heading">
+            {{ section.settings.banner_heading |  escape }}
+        </h1>
+            <div class="cb-description cb-desktop-description">
+                {{ section.settings.banner_description  }}
+            </div>    
+        </div>
+   </div>
 
   </div>
 
