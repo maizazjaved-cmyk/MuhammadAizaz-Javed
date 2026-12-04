@@ -463,7 +463,9 @@ if (!customElements.get('gift-product-grid')) {
     disconnectedCallback() {this.controller?.abort(); this.controller = null;}
     openProduct(opener) {
       if (this.busy) return;
-      const data = this.querySelector(script[data-product="${CSS.escape(opener.dataset.open)}"]);
+      const data = this.querySelector(
+        `script[data-product="${CSS.escape(opener.dataset.open)}"]`
+        );
       if (!data) return;
       this.product = JSON.parse(data.textContent);
       this.opener = opener;
