@@ -89,6 +89,8 @@
         "header_text": "Find the ideal gift for your loved ones",
         "header_button_text": "Choose Gift",
         "header_button_link": "#",
+        "desktop_image": "shopify://shop_images/Group_1000007949.png",
+        "mobile_image": "shopify://shop_images/Frame_1958_fddbafbb-1f6f-43d1-8919-7eb3fad6d555.png",
         "desktop_height": 610,
         "mobile_height": 420,
         "image_fit": "cover",
