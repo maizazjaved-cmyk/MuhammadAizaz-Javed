@@ -80,6 +80,20 @@
     </a>
 
   </header>
+   {% comment %} Mobile Exandable Menu {% endcomment %}
+   <div class="cb-mobile-menu" id="cb-menu-{{ section.id }}" hidden>
+      <p>
+        {{ section.settings.header_text | escape }}
+      </p>
+      <a href="{{ section.settings.banner_button_link }}" class="cb-button cb-button-yellow">
+        <span>
+            {{ section.settings.header_button_text |  escape }}
+        </span>
+      </a>
+   </div>
+
+  </div>
+
 
 </custom-banner>
 
