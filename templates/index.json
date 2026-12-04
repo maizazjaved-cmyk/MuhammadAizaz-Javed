@@ -119,7 +119,7 @@
           "type": "product",
           "settings": {
             "product": "black-leather-bag",
-            "custom_position": false,
+            "custom_position": true,
             "hotspot_x": 50,
             "hotspot_y": 50
           }
@@ -180,7 +180,6 @@
       ],
       "name": "Custom Product grid",
       "settings": {
-        "heading": "Tisso vison in the wild",
         "bonus_product": "dark-winter-jacket",
         "padding_top": 64,
         "padding_bottom": 64
