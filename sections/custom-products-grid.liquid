@@ -423,7 +423,7 @@
 {% endstyle %}
 
 <script>
-// Register once; custom elements also initialize when the theme editor reloads a section.
+ 
 if (!customElements.get('gift-product-grid')) {
   customElements.define('gift-product-grid', class extends HTMLElement {
     connectedCallback() {
@@ -483,7 +483,7 @@ if (!customElements.get('gift-product-grid')) {
       const label = document.createElement('legend');
       label.className = 'gpg-label'; label.textContent = option.name;
       field.append(label);
-      // Derive values from actual variants, not a fixed color/size list.
+      
       const values = [...new Set(this.product.variants.map(v => v.options[index]))].filter(Boolean);
       if (/^colou?r$/i.test(option.name)) {
         const group = document.createElement('div'); group.className = 'gpg-colors';
@@ -553,6 +553,8 @@ const qualifies = isBlack && isMedium;
   });
 }
 </script>
+
+
 {% schema %}
 {
   "name": "Custom product grid",
