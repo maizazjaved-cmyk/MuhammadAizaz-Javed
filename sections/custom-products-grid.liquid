@@ -11,6 +11,25 @@
 
 <gift-product-grid id="GiftGrid-{{ section.id }}" data-bonus="{{ jacket_variant.id }}" data-cart-url ="{{ routes.cart_add_url }}.js" data-cart-page="routes.cart_url">
 
+
+<div class="gpg-grid">
+    {% for block in section.blocks %}
+            {%  liquid  
+                assign product = block.settings.product
+                assign photo = block.settings.image | default: product.featured_image
+                assign position_x = '19,50,28,38,17,10' | split : ','
+                assign position_y = '58,50,18,16,23,58' | split : ','
+                assign i  = forloop.index0
+                assign x =  position_x[i]
+                assign y = position_y[i]
+                if block.settings.custom_position
+                        assign x = block.settings.hotspot_x
+                        assign y = block.settings.hotspot_y
+                endif
+            %}
+    {% endfor %}
+</div>
+
 </gift-product-grid>
 
 
