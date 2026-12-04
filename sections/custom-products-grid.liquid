@@ -45,9 +45,22 @@
     {% endfor %}
 </div>
 
-    <dialog class='gpg-dialog' aria-labelledby="GiftTitle-{{ section.id }}"> 
-            <button type="button" class="gpg-close" aria-label="Close quick view">x</button>
-    </dialog>
+    <dialog class="gpg-dialog" aria-labelledby="GiftTitle-{{ section.id }}">
+    <button type="button" class="gpg-close" aria-label="Close quick view">×</button>
+    <div class="gpg-info">
+      <img class="gpg-detail-image" alt="" width="120" height="140" hidden>
+      <div class="gpg-copy">
+        <h3 id="GiftTitle-{{ section.id }}" class="gpg-title"></h3>
+        <p class="gpg-price"></p>
+        <p class="gpg-description"></p>
+      </div>
+    </div>
+    <form class="gpg-form">
+      <div class="gpg-options"></div>
+      <p class="gpg-status" role="status" aria-live="polite"></p>
+      <button class="gpg-add" type="submit" disabled><span>ADD TO CART</span><span class="gpg-arrow" aria-hidden="true">⟶</span></button>
+    </form>
+  </dialog>
 
 </gift-product-grid>
 
