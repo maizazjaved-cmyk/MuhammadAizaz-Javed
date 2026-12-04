@@ -1,0 +1,665 @@
+{% liquid
+  assign jacket = section.settings.bonus_product
+  if jacket == blank
+    assign jacket = all_products['soft-winter-jacket']
+  endif
+  assign jacket_variant = jacket.selected_or_first_available_variant
+  unless jacket_variant.available
+    assign jacket_variant = nil
+  endunless
+%}
+<gift-product-grid id="GiftGrid-{{ section.id }}" 
+  data-bonus="{{ jacket_variant.id }}" 
+  data-cart-url="{{ routes.cart_add_url }}.js" 
+  data-cart-page="{{ routes.cart_url }}">
+  <div class="gpg-grid">
+    {% for block in section.blocks %}
+      {% liquid
+        assign product = block.settings.product
+        assign photo = block.settings.image | default: product.featured_image
+        assign positions_x = '19,50,28,38,17,10' | split: ','
+        assign positions_y = '58,50,18,16,23,58' | split: ','
+        assign i = forloop.index0
+        assign x = positions_x[i]
+        assign y = positions_y[i]
+        if block.settings.custom_position
+          assign x = block.settings.hotspot_x
+          assign y = block.settings.hotspot_y
+        endif
+      %}
+      <div class="gpg-card" {{ block.shopify_attributes }}>
+        {% if photo != blank %}
+          {{ photo | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '320,480,720,960,1200', sizes: '(max-width: 749px) 50vw, 33vw', class: 'gpg-photo' }}
+        {% else %}
+          {{ 'product-1' | placeholder_svg_tag: 'gpg-photo gpg-placeholder' }}
+        {% endif %}
+        {% if product != blank %}
+          <button type="button" class="gpg-hotspot" style="--x:{{ x }}%;--y:{{ y }}%" data-open="{{ block.id }}" aria-label="Quick view {{ product.title | escape }}" aria-haspopup="dialog"><span aria-hidden="true">+</span></button>
+          {% comment %} Escape script-closing characters in merchant-controlled JSON. {% endcomment %}
+          {% capture product_data %}
+          {"title":{{ product.title | json }},"description":{{ product.description | strip_html | strip | json }},"image":{% if product.featured_image %}{{ product.featured_image | image_url: width: 600 | json }}{% else %}null{% endif %},"options":[{% for option in product.options_with_values %}{"name":{{ option.name | json }}}{% unless forloop.last %},{% endunless %}{% endfor %}],"single":{{ product.has_only_default_variant | json }},"variants":[{% for variant in product.variants %}{"id":{{ variant.id | json }},"options":{{ variant.options | json }},"available":{{ variant.available | json }},"price":{{ variant.price | money | strip_html | json }},"image":{% if variant.featured_image %}{{ variant.featured_image | image_url: width: 600 | json }}{% else %}null{% endif %}}{% unless forloop.last %},{% endunless %}{% endfor %}]}
+          {% endcapture %}
+          <script type="application/json" data-product="{{ block.id }}">{{ product_data | replace: '<', '\u003c' }}</script>
+        {% endif %}
+      </div>
+    {% endfor %}
+  </div>
+
+  
+  <dialog class="gpg-dialog" aria-labelledby="GiftTitle-{{ section.id }}">
+    <button type="button" class="gpg-close" aria-label="Close quick view">×</button>
+    <div class="gpg-info">
+      <img class="gpg-detail-image" alt="" width="120" height="140" hidden>
+      <div class="gpg-copy">
+        <h3 id="GiftTitle-{{ section.id }}" class="gpg-title"></h3>
+        <p class="gpg-price"></p>
+        <p class="gpg-description"></p>
+      </div>
+    </div>
+    <form class="gpg-form">
+      <div class="gpg-options"></div>
+      <p class="gpg-status" role="status" aria-live="polite"></p>
+      <button class="gpg-add" type="submit" disabled><span>ADD TO CART</span><span class="gpg-arrow" aria-hidden="true">⟶</span></button>
+    </form>
+  </dialog>
+</gift-product-grid>
+ 
+
+{% style %}
+
+  
+
+  #GiftGrid-{{ section.id }} {
+    display: block;
+    max-width: 1440px;
+    margin: auto;
+    padding: {{ section.settings.padding_top }}px 50px {{ section.settings.padding_bottom }}px;
+    font-family: Jost, sans-serif;
+    color: #000;
+    line-height: 1.3;
+  }
+
+  #GiftGrid-{{ section.id }} * {
+    box-sizing: border-box;
+  }
+
+  #GiftGrid-{{ section.id }} .gpg-heading {
+    font: 400 36px/1.2 Lustria, serif;
+    margin: 0 0 28px;
+    color: #000;
+  }
+
+  
+
+  #GiftGrid-{{ section.id }} .gpg-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  #GiftGrid-{{ section.id }} .gpg-card {
+    position: relative;
+    aspect-ratio: 919.778 / 943.144;
+    overflow: hidden;
+    background: #f5f5f5;
+  }
+
+  #GiftGrid-{{ section.id }} .gpg-photo {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  #GiftGrid-{{ section.id }} button,
+  #GiftGrid-{{ section.id }} select {
+    font-family: inherit;
+    cursor: pointer;
+  }
+
+  
+
+  #GiftGrid-{{ section.id }} .gpg-hotspot {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    transform: translate(-50%, -50%);
+    width: 28px;
+    height: 28px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.85);
+    color: #000;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    font-size: 24px;
+    line-height: 1;
+    box-shadow: 0 1px 4px #0002;
+  }
+
+  #GiftGrid-{{ section.id }} .gpg-hotspot:hover {
+    background: #fff544;
+  }
+ #GiftGrid-{{ section.id }} .gpg-hotspot span{
+    height : -webkit-fill-available;
+ }
+  
+
+  #GiftGrid-{{ section.id }} .gpg-dialog {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: 350px;
+    max-width: calc(100vw - 24px);
+    max-height: calc(100dvh - 24px);
+    overflow: auto;
+    border: 0;
+    border-radius: 0;
+    padding: 40px 22px 28px;
+    background: #fff;
+    color: #000;
+    box-shadow: 0 2px 6px #0003;
+  }
+
+  #GiftGrid-{{ section.id }} .gpg-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.32);
+  }
+
+  #GiftGrid-{{ section.id }} .gpg-close {
+    position: absolute;
+    right: 12px;
+    top: 8px;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #000;
+    font-size: 25px;
+    line-height: 1;
+  }
+
+  
+
+  #GiftGrid-{{ section.id }} .gpg-info {
+    display: grid;
+    grid-template-columns: 44% minmax(0, 1fr);
+    gap: 9px;
+    align-items: start;
+  }
+
+  #GiftGrid-{{ section.id }} .gpg-detail-image {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 120 / 140;
+    object-fit: cover;
+  }
+
+  #GiftGrid-{{ section.id }} .gpg-title {
+    font: 300 16px/1.2 Jost, sans-serif;
+    color: #000;
+    margin: 14px 0 20px;
+  }
+
+  #GiftGrid-{{ section.id }} .gpg-price {
+    font: 400 16px/1.2 Lustria, serif;
+    margin: 0 0 12px;
+  }
+
+  #GiftGrid-{{ section.id }} .gpg-description {
+    font: 300 14px/1.15 Jost, sans-serif;
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+   
+
+  #GiftGrid-{{ section.id }} .gpg-form {
+    margin-top: 10px;
+  }
+
+  #GiftGrid-{{ section.id }} .gpg-field {
+    border: 0;
+    padding: 0;
+    margin: 0 0 12px;
+    min-width: 0;
+  }
+
+  #GiftGrid-{{ section.id }} .gpg-label {
+    display: block;
+    font: 400 14px/1.3 Jost, sans-serif;
+    color: #333;
+    margin: 0 0 6px;
+    padding: 0;
+  }
+
+  
+
+  #GiftGrid-{{ section.id }} .gpg-colors {
+    display: flex;
+    flex-wrap: wrap;
+    border-top: 1px solid #777;
+    border-left: 1px solid #777;
+  }
+
+  #GiftGrid-{{ section.id }} .gpg-color {
+    position: relative;
+    flex: 1 1 45%;
+    min-height: 44px;
+    text-align: left;
+    padding: 8px 10px 8px 15px;
+    border: 0;
+    border-right: 1px solid #777;
+    border-bottom: 1px solid #777;
+    background: #fff;
+    color: #000;
+    font-size: 18px;
+  }
+
+  #GiftGrid-{{ section.id }} .gpg-color::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 5px;
+    background: var(--swatch, transparent);
+    border-right: 1px solid #777;
+  }
+
+  #GiftGrid-{{ section.id }} .gpg-color[aria-pressed="true"] {
+    background: #000;
+    color: #fff;
+  }
+
+   
+
+  #GiftGrid-{{ section.id }} .gpg-select-wrap {
+    position: relative;
+  }
+
+  #GiftGrid-{{ section.id }} .gpg-select {
+    appearance: none;
+    width: 100%;
+    min-height: 44px;
+    border: 1px solid #888;
+    border-radius: 0;
+    background: #fff;
+    color: #000;
+    font-size: 16px;
+    padding: 8px 58px 8px 13px;
+  }
+
+  #GiftGrid-{{ section.id }} .gpg-select-wrap::after {
+    content: '';
+    position: absolute;
+    right: 24px;
+    top: 17px;
+    width: 10px;
+    height: 10px;
+    border-right: 1.5px solid #000;
+    border-bottom: 1.5px solid #000;
+    transform: rotate(45deg);
+    pointer-events: none;
+  }
+
+  #GiftGrid-{{ section.id }} .gpg-select-wrap::before {
+    content: '';
+    position: absolute;
+    right: 55px;
+    top: 0;
+    bottom: 0;
+    border-left: 1px solid #aaa;
+    pointer-events: none;
+  }
+
+  
+
+  #GiftGrid-{{ section.id }} .gpg-status {
+    font-size: 13px;
+    margin: 0;
+    min-height: 20px;
+    color: #333;
+  }
+
+ 
+
+  #GiftGrid-{{ section.id }} .gpg-add {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    width: 100%;
+    min-height: 50px;
+    border: 0;
+    border-radius: 0;
+    background: #000;
+    color: #fff;
+    font-size: 16px;
+    padding: 12px 45px;
+    margin-top: 22px;
+    transition: color 0.3s;
+  }
+
+  
+
+  #GiftGrid-{{ section.id }} .gpg-add::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: #fff544;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s;
+    z-index: -1;
+  }
+
+  #GiftGrid-{{ section.id }} .gpg-add:not(:disabled):hover {
+    color: #000;
+  }
+
+  #GiftGrid-{{ section.id }} .gpg-add:not(:disabled):hover::before {
+    transform: scaleX(1);
+  }
+
+  #GiftGrid-{{ section.id }} .gpg-add:disabled {
+    cursor: not-allowed;
+    opacity: 0.65;
+  }
+
+  #GiftGrid-{{ section.id }} .gpg-arrow {
+    position: absolute;
+    right: 25px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 30px;
+    line-height: 1;
+  }
+
+   
+
+  #GiftGrid-{{ section.id }} :focus-visible {
+    outline: 2px solid #555;
+    outline-offset: 2px;
+  }
+
+   
+
+  @media screen and (max-width: 749px) {
+
+    #GiftGrid-{{ section.id }} {
+      padding-left: 16px;
+      padding-right: 16px;
+    }
+
+    #GiftGrid-{{ section.id }} .gpg-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    #GiftGrid-{{ section.id }} .gpg-heading {
+      font-size: 24px;
+      margin-bottom: 20px;
+    }
+
+    #GiftGrid-{{ section.id }} .gpg-hotspot {
+      width: 26px;
+      height: 26px;
+    }
+
+  }
+
+
+
+  @media (prefers-reduced-motion: reduce) {
+
+    #GiftGrid-{{ section.id }} .gpg-add,
+    #GiftGrid-{{ section.id }} .gpg-add::before {
+      transition: none;
+    }
+
+  }
+
+{% endstyle %}
+
+<script>
+ 
+if (!customElements.get('gift-product-grid')) {
+  customElements.define('gift-product-grid', class extends HTMLElement {
+    connectedCallback() {
+      if (this.controller) return;
+      this.controller = new AbortController();
+      const signal = this.controller.signal;
+      this.dialog = this.querySelector('dialog');
+      this.form = this.querySelector('form');
+      this.options = this.querySelector('.gpg-options');
+      this.status = this.querySelector('.gpg-status');
+      this.add = this.querySelector('.gpg-add');
+      this.busy = false;
+      this.addEventListener('click', event => {
+        const opener = event.target.closest('[data-open]');
+        if (opener) this.openProduct(opener);
+        const rect = this.dialog.getBoundingClientRect();
+        const outside = event.target === this.dialog && (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom);
+        if (event.target.closest('.gpg-close') || outside) {
+          if (!this.busy) this.dialog.close();
+        }
+        const color = event.target.closest('[data-color-index]');
+        if (color && !this.busy) {
+          this.selection[Number(color.dataset.colorIndex)] = color.dataset.value;
+          this.update();
+        }
+      }, {signal});
+      this.options.addEventListener('change', event => {
+        if (event.target.matches('select[data-index]')) {
+          this.selection[Number(event.target.dataset.index)] = event.target.value;
+          this.update();
+        }
+      }, {signal});
+      this.form.addEventListener('submit', event => {event.preventDefault(); this.addToCart();}, {signal});
+      this.dialog.addEventListener('cancel', event => {if (this.busy) event.preventDefault();}, {signal});
+      this.dialog.addEventListener('close', () => this.opener?.focus(), {signal});
+    }
+    disconnectedCallback() {this.controller?.abort(); this.controller = null;}
+    openProduct(opener) {
+      if (this.busy) return;
+      const data = this.querySelector(
+        `script[data-product="${CSS.escape(opener.dataset.open)}"]`
+        );
+      if (!data) return;
+      this.product = JSON.parse(data.textContent);
+      this.opener = opener;
+      this.selection = this.product.single ? [...(this.product.variants[0]?.options || [])] : this.product.options.map(() => '');
+      this.querySelector('.gpg-title').textContent = this.product.title;
+      this.querySelector('.gpg-description').textContent = this.product.description;
+      this.options.replaceChildren();
+      if (!this.product.single) this.product.options.forEach((option, index) => this.renderOption(option, index));
+      this.update();
+      if (!this.dialog.open) this.dialog.showModal();
+    }
+    renderOption(option, index) {
+      const field = document.createElement('fieldset');
+      field.className = 'gpg-field';
+      const label = document.createElement('legend');
+      label.className = 'gpg-label'; label.textContent = option.name;
+      field.append(label);
+      
+      const values = [...new Set(this.product.variants.map(v => v.options[index]))].filter(Boolean);
+      if (/^colou?r$/i.test(option.name)) {
+        const group = document.createElement('div'); group.className = 'gpg-colors';
+        values.forEach(value => {
+          const button = document.createElement('button'); button.type = 'button'; button.className = 'gpg-color';
+          button.dataset.colorIndex = index; button.dataset.value = value; button.textContent = value;
+          if (CSS.supports('color', value)) button.style.setProperty('--swatch', value);
+          group.append(button);
+        });
+        field.append(group);
+      } else {
+        const wrap = document.createElement('div'); wrap.className = 'gpg-select-wrap';
+        const select = document.createElement('select'); select.className = 'gpg-select'; select.dataset.index = index;
+        select.setAttribute('aria-label', option.name);
+        select.add(new Option(`Choose your ${option.name.toLowerCase()}`, ''));
+        values.forEach(value => select.add(new Option(value, value)));
+        wrap.append(select); field.append(wrap);
+      }
+      this.options.append(field);
+    }
+    update() {
+      const complete = this.selection.every(Boolean);
+      this.variant = complete ? this.product.variants.find(v => v.options.every((value, i) => value === this.selection[i])) : null;
+      const display = this.variant || this.product.variants.find(v => v.available) || this.product.variants[0];
+      this.querySelector('.gpg-price').textContent = display?.price || '';
+      const image = this.querySelector('.gpg-detail-image');
+      const src = display?.image || this.product.image;
+      image.hidden = !src; if (src) image.src = src; else image.removeAttribute('src');
+      image.alt = this.product.title;
+      this.options.querySelectorAll('[data-color-index]').forEach(button => button.setAttribute('aria-pressed', String(this.selection[Number(button.dataset.colorIndex)] === button.dataset.value)));
+      this.add.disabled = this.busy || !this.variant?.available;
+      this.status.textContent = !complete ? '' : !this.variant ? 'This combination is unavailable.' : !this.variant.available ? 'Sold out' : '';
+    }
+    async addToCart() {
+      if (this.busy || !this.variant?.available) return;
+      const selectedOptions = this.variant.options.map(value => {
+  return String(value).trim().toLowerCase();
+});
+
+const isBlack = selectedOptions.includes('black');
+
+const isMedium =
+  selectedOptions.includes('m') ||
+  selectedOptions.includes('medium');
+
+const qualifies = isBlack && isMedium;
+      const items = [{id: this.variant.id, quantity: 1}];
+      if (qualifies) {
+        const bonus = Number(this.dataset.bonus);
+        if (!bonus) {this.status.textContent = 'Soft Winter Jacket is unavailable. Please contact the store.'; return;}
+        items.push({id: bonus, quantity: 1});
+      }
+      this.busy = true; this.add.disabled = true;
+      this.options.querySelectorAll('button,select').forEach(el => el.disabled = true);
+      this.status.textContent = 'Adding to cart…';
+      try {
+        const response = await fetch(this.dataset.cartUrl, {method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body:JSON.stringify({items})});
+        const result = await response.json();
+        if (!response.ok || result.status >= 400) throw new Error(typeof result.description === 'string' ? result.description : 'Unable to add items. Please check your cart before retrying.');
+        window.location.assign(this.dataset.cartPage);
+      } catch (error) {
+        this.busy = false;
+        this.options.querySelectorAll('button,select').forEach(el => el.disabled = false);
+        this.update(); this.status.textContent = error.message || 'Unable to add items. Please check your cart.';
+      }
+    }
+  });
+}
+</script>
+
+
+{% schema %}
+{
+  "name": "Custom product grid",
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Tisso vison in the wild"
+    },
+    {
+      "type": "product",
+      "id": "bonus_product",
+      "label": "Soft Winter Jacket"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 64,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 64,
+      "unit": "px"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "product",
+      "name": "Product",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Grid image override"
+        },
+        {
+          "type": "checkbox",
+          "id": "custom_position",
+          "label": "Customize hotspot position",
+          "default": false
+        },
+        {
+          "type": "range",
+          "id": "hotspot_x",
+          "label": "Hotspot horizontal position",
+          "min": 5,
+          "max": 95,
+          "step": 1,
+          "default": 50,
+          "unit": "%"
+        },
+        {
+          "type": "range",
+          "id": "hotspot_y",
+          "label": "Hotspot vertical position",
+          "min": 5,
+          "max": 95,
+          "step": 1,
+          "default": 50,
+          "unit": "%"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom product grid",
+      "blocks": [
+        {
+          "type": "product"
+        },
+        {
+          "type": "product"
+        },
+        {
+          "type": "product"
+        },
+        {
+          "type": "product"
+        },
+        {
+          "type": "product"
+        },
+        {
+          "type": "product"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

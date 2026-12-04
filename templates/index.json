@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "image_banner": {
@@ -26,36 +35,37 @@
         "heading",
         "button"
       ],
+      "disabled": true,
       "settings": {
         "image_overlay_opacity": 40,
         "image_height": "large",
-        "desktop_content_position": "bottom-center",
-        "show_text_box": false,
         "image_behavior": "none",
+        "desktop_content_position": "bottom-center",
         "desktop_content_alignment": "center",
+        "show_text_box": false,
         "color_scheme": "scheme-3",
-        "mobile_content_alignment": "center",
         "stack_images_on_mobile": false,
+        "mobile_content_alignment": "center",
         "show_text_below": false
       }
     },
     "featured_collection": {
       "type": "featured-collection",
+      "disabled": true,
       "settings": {
+        "collection": "all",
+        "products_to_show": 8,
         "title": "Featured products",
         "heading_size": "h2",
         "description": "",
         "show_description": false,
         "description_style": "body",
-        "collection": "all",
-        "products_to_show": 8,
         "columns_desktop": 4,
-        "color_scheme": "scheme-1",
+        "enable_desktop_slider": false,
         "full_width": false,
         "show_view_all": true,
         "view_all_style": "solid",
-        "enable_desktop_slider": false,
-        "swipe_on_mobile": false,
+        "color_scheme": "scheme-1",
         "image_ratio": "adapt",
         "image_shape": "default",
         "show_secondary_image": true,
@@ -63,13 +73,123 @@
         "show_rating": false,
         "quick_add": "none",
         "columns_mobile": "2",
+        "swipe_on_mobile": false,
         "padding_top": 44,
         "padding_bottom": 36
+      }
+    },
+    "custom_banner_CcDjB8": {
+      "type": "custom-banner",
+      "name": "Custom Banner",
+      "settings": {
+        "logo": "shopify://shop_images/Group_1000007777.png",
+        "logo_text": "TISSO VISION",
+        "logo_width": 178,
+        "mobile_logo_width": 126,
+        "header_text": "Find the ideal gift for your loved ones",
+        "header_button_text": "Choose Gift",
+        "header_button_link": "#",
+        "desktop_image": "shopify://shop_images/Group_1000007949.png",
+        "mobile_image": "shopify://shop_images/Frame_1958_fddbafbb-1f6f-43d1-8919-7eb3fad6d555.png",
+        "desktop_height": 700,
+        "mobile_height": 420,
+        "image_fit": "cover",
+        "mobile_image_fit": "cover",
+        "banner_heading": "The Gift Guide",
+        "banner_description": "<p>Discover Joy: Your Ultimate Holiday Gift Destination. Explore our curated selection and find the perfect gifts to delight your loved ones this holiday season.</p>",
+        "mobile_description": "<p>Discover Joy: Your Ultimate Holiday Gift Destination.</p>",
+        "banner_button_text": "Shop Now",
+        "banner_button_link": "#",
+        "content_width": 430,
+        "desktop_heading_size": 62,
+        "desktop_description_size": 18,
+        "desktop_content_left": 5,
+        "desktop_content_bottom": 50,
+        "mobile_button_bottom": 39,
+        "announcement_text": "SUSTAINABLE, ETHICALLY MADE CLOTHES IN SIZES XXS TO 6XL",
+        "mobile_announcement_text": "SUSTAINABLE, ETHICALLY MADE ACTIVEWEAR",
+        "header_background": "#f5f5f5",
+        "button_color": "#fff544"
+      }
+    },
+    "custom_products_grid_YQAhij": {
+      "type": "custom-products-grid",
+      "blocks": {
+        "product_pgYUE6": {
+          "type": "product",
+          "settings": {
+            "product": "black-leather-bag",
+            "custom_position": true,
+            "hotspot_x": 58,
+            "hotspot_y": 61
+          }
+        },
+        "product_TmcikJ": {
+          "type": "product",
+          "settings": {
+            "product": "blue-silk-tuxedo",
+            "custom_position": true,
+            "hotspot_x": 82,
+            "hotspot_y": 50
+          }
+        },
+        "product_DmxpLx": {
+          "type": "product",
+          "settings": {
+            "product": "chequered-red-shirt",
+            "custom_position": true,
+            "hotspot_x": 64,
+            "hotspot_y": 27
+          }
+        },
+        "product_LNcpEC": {
+          "type": "product",
+          "settings": {
+            "product": "classic-leather-jacket",
+            "custom_position": true,
+            "hotspot_x": 70,
+            "hotspot_y": 20
+          }
+        },
+        "product_i4TiRR": {
+          "type": "product",
+          "settings": {
+            "product": "classic-varsity-top",
+            "custom_position": true,
+            "hotspot_x": 50,
+            "hotspot_y": 27
+          }
+        },
+        "product_LANigW": {
+          "type": "product",
+          "settings": {
+            "product": "dark-denim-top",
+            "custom_position": true,
+            "hotspot_x": 42,
+            "hotspot_y": 62
+          }
+        }
+      },
+      "block_order": [
+        "product_pgYUE6",
+        "product_TmcikJ",
+        "product_DmxpLx",
+        "product_LNcpEC",
+        "product_i4TiRR",
+        "product_LANigW"
+      ],
+      "name": "Custom Product grid",
+      "settings": {
+        "bonus_product": "dark-winter-jacket",
+        "padding_top": 64,
+        "padding_bottom": 64
       }
     }
   },
   "order": [
     "image_banner",
-    "featured_collection"
+    "featured_collection",
+    "custom_banner_CcDjB8",
+    "custom_products_grid_YQAhij"
   ]
 }
