@@ -31,15 +31,8 @@
     <a href="{{ routes.root_url }}" class="cb-logo">
 
       {% if section.settings.logo != blank %}
-
-        {{
-          section.settings.logo
-          | image_url: width: 600
-          | image_tag:
-            loading: 'eager',
-            class: 'cb-logo-image',
-            alt: section.settings.logo_text
-        }}
+        
+        <img class='cb-logo-image' alt="section.settings.logo_text" src='{{ section.settings.logo | img_url:'master' }}'> 
 
       {% else %}
 
